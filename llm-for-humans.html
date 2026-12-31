@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>راهنمای فارسی مدل‌های زبانی | تک‌پالس</title>
+<meta name="description" content="راهنمای فارسی مدل‌های زبانی — آموزش قدم‌به‌قدم کانال تک‌پالس">
+<style>:root{--accent:#fbbf24;--accent2:#38bdf8}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+--bg:#060d1a;--bg2:#0a1628;--card:rgba(255,255,255,.045);--card2:rgba(255,255,255,.07);
+--line:rgba(148,197,255,.16);--text:#eaf2fb;--muted:#a7bcd4;--blue:#38bdf8;--teal:#2dd4bf;
+--accent:#2dd4bf;--accent2:#38bdf8;--radius:20px;
+--shadow:0 24px 60px rgba(0,0,0,.45);
+}
+html{scroll-behavior:smooth}
+body{font-family:Tahoma,"Segoe UI",system-ui,-apple-system,sans-serif;background:
+radial-gradient(900px 500px at 85% -5%,rgba(56,189,248,.16),transparent 60%),
+radial-gradient(800px 480px at 8% 12%,rgba(45,212,191,.12),transparent 60%),
+linear-gradient(180deg,var(--bg),var(--bg2) 45%,var(--bg));color:var(--text);line-height:2;min-height:100vh}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px 70px}
+.topbar{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(6,13,26,.78);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1080px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:1.05rem;color:var(--text)}
+.brand .dot{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:1.15rem;background:linear-gradient(135deg,var(--teal),var(--blue));box-shadow:0 8px 24px rgba(45,212,191,.35)}
+.nav{display:flex;gap:8px;flex-wrap:wrap}
+.nav a{color:var(--muted);font-size:.88rem;padding:6px 13px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.03)}
+.nav a:hover{color:var(--text);border-color:var(--accent);text-decoration:none}
+.hero{position:relative;border-radius:28px;overflow:hidden;margin:28px 0 34px;box-shadow:var(--shadow);border:1px solid var(--line);min-height:440px;display:flex;align-items:flex-end}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,10,20,.18) 0%,rgba(4,10,20,.45) 42%,rgba(4,10,20,.93) 88%)}
+.hero-in{position:relative;padding:44px 42px 36px;max-width:760px}
+.badge{display:inline-flex;align-items:center;gap:7px;background:rgba(6,20,36,.72);border:1px solid var(--accent);color:#d9fff7;padding:4px 14px;border-radius:999px;font-size:.82rem;font-weight:700;backdrop-filter:blur(6px)}
+.hero h1{font-size:clamp(1.9rem,5vw,3.1rem);line-height:1.45;margin:16px 0 10px;font-weight:900;text-shadow:0 4px 30px rgba(0,0,0,.6)}
+.hero h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{color:#d7e6f5;font-size:1.06rem;max-width:640px}
+.chips{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}
+.chip{background:rgba(8,22,40,.75);border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:.85rem;color:#cfe2f4;backdrop-filter:blur(6px)}
+.chip b{color:var(--accent)}
+section{margin:44px 0}
+.sec-head{display:flex;align-items:center;gap:13px;margin-bottom:18px}
+.sec-head .ic{width:44px;height:44px;flex:0 0 44px;border-radius:14px;display:grid;place-items:center;font-size:1.25rem;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 32%,transparent),rgba(56,189,248,.16));border:1px solid var(--line)}
+.sec-head h2{font-size:1.45rem;font-weight:900}
+.sec-head p{color:var(--muted);font-size:.93rem;line-height:1.8}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;transition:transform .25s,border-color .25s,background .25s}
+.card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--accent) 55%,transparent);background:var(--card2)}
+.card .ic{font-size:1.7rem;margin-bottom:8px}
+.card h3{font-size:1.05rem;margin-bottom:6px}
+.card p{color:var(--muted);font-size:.94rem}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px 28px}
+.panel p{color:#d3e2f1}
+.panel p+p{margin-top:10px}
+.checks{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.checks li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px 18px;color:#d3e2f1;font-size:.96rem;display:flex;gap:10px}
+.checks li::before{content:"✓";color:var(--accent);font-weight:900;flex:0 0 auto}
+.steps{display:flex;flex-direction:column;gap:18px;counter-reset:step}
+.step{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px 28px 24px 28px;padding-right:92px}
+.step::before{counter-increment:step;content:counter(step);position:absolute;right:24px;top:24px;width:46px;height:46px;border-radius:15px;display:grid;place-items:center;font-size:1.25rem;font-weight:900;color:#04202b;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 10px 26px color-mix(in srgb,var(--accent) 40%,transparent)}
+.step h3{font-size:1.12rem;margin-bottom:6px}
+.step p{color:var(--muted);font-size:.97rem}
+.step p+p{margin-top:8px}
+.codebox{position:relative;direction:ltr;text-align:left;background:#04101f;border:1px solid rgba(94,200,255,.25);border-radius:14px;margin:14px 0 4px;overflow:hidden}
+.codebox .bar{display:flex;justify-content:space-between;align-items:center;padding:7px 14px;background:rgba(56,189,248,.08);border-bottom:1px solid rgba(94,200,255,.16);font-size:.78rem;color:#8fc7e8;font-family:Consolas,monospace}
+.copybtn{background:rgba(45,212,191,.14);color:#7ef0dc;border:1px solid rgba(45,212,191,.45);border-radius:8px;padding:3px 13px;cursor:pointer;font-family:Tahoma,sans-serif;font-size:.8rem;transition:background .2s}
+.copybtn:hover{background:rgba(45,212,191,.3)}
+.codebox pre{padding:15px 18px;overflow-x:auto;font-family:Consolas,"Courier New",monospace;font-size:.93rem;line-height:1.75;color:#b8f1e4;white-space:pre}
+.warn{display:flex;gap:14px;border-radius:var(--radius);padding:20px 24px;margin:14px 0;border:1px solid}
+.warn .ic{font-size:1.45rem;flex:0 0 auto}
+.warn p{font-size:.96rem}
+.warn.amber{background:rgba(251,191,36,.07);border-color:rgba(251,191,36,.4);color:#fde9bd}
+.warn.rose{background:rgba(251,113,133,.07);border-color:rgba(251,113,133,.4);color:#ffd7de}
+.warn.teal{background:rgba(45,212,191,.07);border-color:rgba(45,212,191,.4);color:#c9f7ee}
+.err{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.err .card h3{color:#fda4af;font-size:1rem}
+.err .fix{margin-top:9px;padding-top:9px;border-top:1px dashed var(--line)}
+.err .fix b{color:var(--accent)}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 22px;margin:11px 0}
+details summary{cursor:pointer;font-weight:800;list-style:none;display:flex;justify-content:space-between;gap:12px}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"＋";color:var(--accent);font-weight:900}
+details[open] summary::after{content:"－"}
+details p{color:var(--muted);margin-top:9px;font-size:.96rem}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+th,td{padding:13px 16px;text-align:right;border-bottom:1px solid var(--line);font-size:.95rem}
+th{background:rgba(56,189,248,.1);color:#cfe9fb}
+td{color:#d3e2f1}
+tr:last-child td{border-bottom:none}
+.source{background:linear-gradient(135deg,rgba(45,212,191,.1),rgba(56,189,248,.08));border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);border-radius:var(--radius);padding:24px 28px}
+.source .url{direction:ltr;display:inline-block;font-family:Consolas,monospace;font-size:.92rem;word-break:break-all;background:rgba(4,16,31,.55);padding:6px 14px;border-radius:10px;margin-top:8px}
+.cta{position:relative;border-radius:28px;overflow:hidden;margin:50px 0 10px;padding:44px 36px;text-align:center;background:linear-gradient(135deg,#07304a,#0a4a52 55%,#0b3a63);border:1px solid rgba(94,220,255,.35);box-shadow:var(--shadow)}
+.cta h2{font-size:1.65rem;font-weight:900;margin-bottom:8px}
+.cta p{color:#c9e6f5;max-width:560px;margin:0 auto}
+.cta .btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 28px;border-radius:999px;font-weight:800;font-size:1rem;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-3px);text-decoration:none}
+.btn.main{background:linear-gradient(135deg,var(--teal),var(--blue));color:#03222e;box-shadow:0 14px 34px rgba(45,212,191,.4)}
+.btn.ghost{background:rgba(255,255,255,.08);color:#eaf6ff;border:1px solid rgba(160,220,255,.5)}
+footer{text-align:center;color:var(--muted);font-size:.88rem;padding:26px 0 6px;border-top:1px solid var(--line);margin-top:44px}
+.tut-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.tut{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;transition:transform .3s,border-color .3s,box-shadow .3s;display:flex;flex-direction:column}
+.tut:hover{transform:translateY(-6px);border-color:rgba(94,220,255,.55);box-shadow:var(--shadow)}
+.tut .ph{position:relative;height:205px;overflow:hidden}
+.tut .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.tut:hover .ph img{transform:scale(1.07)}
+.tut .ph .tag{position:absolute;top:14px;right:14px;background:rgba(5,18,34,.8);border:1px solid rgba(140,220,255,.5);color:#d9f4ff;padding:3px 13px;border-radius:999px;font-size:.8rem;font-weight:700;backdrop-filter:blur(5px)}
+.tut .bd{padding:24px 24px 26px;display:flex;flex-direction:column;flex:1}
+.tut h3{font-size:1.22rem;font-weight:900;margin-bottom:7px}
+.tut p{color:var(--muted);font-size:.95rem;flex:1}
+.tut .meta{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.tut .go{display:inline-flex;align-items:center;gap:8px;font-weight:800;color:var(--accent)}
+.tut .go:hover{text-decoration:none;gap:13px}
+.tut .go{transition:gap .25s}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.reveal.on{opacity:1;transform:none}
+@media(max-width:640px){
+.hero{min-height:380px}.hero-in{padding:30px 22px 26px}
+.step{padding:22px;padding-top:84px}.step::before{right:22px;top:20px}
+.panel,.source{padding:20px}.cta{padding:34px 20px}
+.nav{display:none}
+}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+<a class="brand" href="index.html"><span class="dot">⚡</span> تک‌پالس <span style="color:var(--muted);font-weight:400;font-size:.85rem">نبض فناوری به فارسی</span></a>
+<nav class="nav">
+<a href="index.html">همهٔ آموزش‌ها</a>
+<a href="ollama.html">Ollama</a>
+<a href="whisper.html">Whisper</a>
+<a href="llm-for-humans.html">راهنمای مدل‌های زبانی</a>
+<a href="https://t.me/TakPulseIR" target="_blank" rel="noopener">کانال تلگرام</a>
+</nav>
+</div></header>
+<div class="wrap">
+
+<div class="hero reveal">
+<img class="bg" src="assets/llm-for-humans.webp" alt="کتاب باز روی میز که از صفحه‌هایش شبکهٔ عصبی و حباب‌های گفت‌وگو برخاسته است">
+<div class="shade"></div>
+<div class="hero-in">
+<span class="badge">📖 آموزش تک‌پالس · یادگیری عمیق</span>
+<h1>مدل‌های زبانی را <span class="grad">ساده و فارسی</span> بفهم</h1>
+<p class="lead">هر روز از هوش مصنوعی استفاده می‌کنی، ولی واقعاً می‌دانی داخلش چه خبر است؟ «پرامپت»، «ایجنت» و «RAG» یعنی چه و چرا مدل گاهی با اعتمادبه‌نفس کامل اشتباه می‌گوید؟ این راهنمای فارسی، مدل‌های زبانی را از صفر و با زبان آدمیزاد توضیح می‌دهد؛ بدون فرمول‌های ترسناک.</p>
+<div class="chips"><span class="chip">⏱️ مسیر پیشنهادی: <b>چند جلسهٔ کوتاه</b></span><span class="chip">🎚️ سطح: <b>از صفر</b></span><span class="chip">💰 هزینه: <b>رایگان</b></span><span class="chip">🇮🇷 کاملاً فارسی</span></div>
+</div></div>
+<section class="reveal">
+<div class="sec-head"><div class="ic">✨</div><div><h2>چرا این راهنما؟</h2><p>چون فهمیدن ابزار، از حفظ‌کردن ترفندها مهم‌تر است</p></div></div>
+<div class="grid"><div class="card"><div class="ic">🧭</div><h3>از صفر، بدون پیش‌نیاز</h3><p>برای خوانندهٔ کنجکاو نوشته شده، نه فقط برای برنامه‌نویس‌ها؛ با مثال و تشبیه جلو می‌رود.</p></div><div class="card"><div class="ic">🇮🇷</div><h3>فارسی و بومی</h3><p>مثال‌ها و نکته‌های مخصوص زبان فارسی دارد؛ جایی که بیشتر منابع انگلیسی ساکت‌اند.</p></div><div class="card"><div class="ic">🛠️</div><h3>کاربردی، نه فقط نظری</h3><p>از نوشتن پرامپت بهتر تا ساخت ایجنت و RAG؛ هر فصل به یک مهارت واقعی وصل می‌شود.</p></div><div class="card"><div class="ic">🆓</div><h3>آزاد و رایگان</h3><p>متن کاملش در GitHub در دسترس است و هر وقت خواستی برمی‌گردی و ادامه می‌دهی.</p></div></div>
+</section>
+<section class="reveal">
+<div class="sec-head"><div class="ic">🎯</div><div><h2>برای چه کسی مناسب است؟</h2><p>اگر یکی از این‌ها تویی، شروع کن</p></div></div>
+<ul class="checks"><li>از هوش مصنوعی استفاده می‌کنی ولی دوست داری بفهمی چطور کار می‌کند</li><li>پرامپت‌هایت جواب دلخواه را نمی‌گیرند و نمی‌دانی چرا</li><li>اصطلاح‌هایی مثل ایجنت و RAG را می‌شنوی و می‌خواهی دقیق معنایشان را بدانی</li><li>می‌خواهی برای کار یا پروژه‌ات ابزار هوش مصنوعی بسازی و نقشهٔ راه لازم داری</li></ul>
+</section>
+<section class="reveal">
+<div class="sec-head"><div class="ic">🧰</div><div><h2>پیش‌نیازها</h2><p>تقریباً هیچ‌چیز؛ فقط کنجکاوی</p></div></div>
+<ul class="checks"><li>آشنایی معمولی با کار با رایانه و اینترنت</li><li>دسترسی به یک مدل زبانی برای تمرین‌کردن هم‌زمان با خواندن</li><li>دفترچه یا فایل یادداشت برای خلاصه‌کردن هر فصل با زبان خودت</li><li>روزی ۲۰ تا ۳۰ دقیقه وقت؛ مسیر را تکه‌تکه و بدون عجله برو</li></ul>
+</section>
+<section class="reveal">
+<div class="sec-head"><div class="ic">🗺️</div><div><h2>مسیر خواندن پیشنهادی</h2><p>لازم نیست از اول تا آخر خطی بخوانی؛ این نقشهٔ راه ماست</p></div></div>
+<div class="steps"><div class="step"><h3>فصل‌های ۱ تا ۴: پایه‌ها</h3><p>از اینجا شروع کن تا بفهمی مدل زبانی اصلاً چیست، چطور آموزش می‌بیند و چرا پاسخ‌هایش گاهی درخشان و گاهی اشتباه‌اند. این چهار فصل، ستون فقرات همهٔ ادامهٔ مسیر است.</p></div><div class="step"><h3>فصل ۱۱: ایجنت‌ها</h3><p>وقتی پایه‌ها جا افتاد، سراغ ایجنت‌ها برو؛ مدل‌هایی که فقط جواب نمی‌دهند، بلکه قدم‌به‌قدم کار انجام می‌دهند و از ابزارها استفاده می‌کنند.</p></div><div class="step"><h3>فصل‌های ۱۷ و ۱۹: RAG</h3><p>اینجا یاد می‌گیری چطور مدل را به اسناد و داده‌های خودت وصل کنی تا به‌جای حدس‌زدن، از روی منبع تو جواب بدهد؛ قلب بیشتر کاربردهای سازمانی هوش مصنوعی.</p></div><div class="step"><h3>فصل ۲۱: نکته‌های فارسی</h3><p>این فصل را از دست نده؛ محدودیت‌ها و ترفندهای کار با مدل‌ها در زبان فارسی را می‌گوید تا توقع و پرامپتت را درست تنظیم کنی.</p></div><div class="step"><h3>فصل ۲۵: پروژهٔ عملی</h3><p>در پایان، دست به کار شو و یک پروژهٔ کوچک واقعی بساز. یادگیری وقتی تثبیت می‌شود که چیزی ساخته باشی.</p></div></div>
+</section>
+<section class="reveal">
+<div class="sec-head"><div class="ic">✍️</div><div><h2>تمرین همین امروز: پرامپتت را بازنویسی کن</h2><p>پنج دقیقه وقت بگذار و تفاوت را خودت ببین</p></div></div>
+
+<div class="panel">
+<p>یک سؤال واقعی که این هفته از هوش مصنوعی پرسیده‌ای را بردار و این بار با این قالب بازنویسی‌اش کن:</p>
+<div class="codebox"><div class="bar"><span>قالب پرامپت بهتر</span><button class="copybtn" type="button">کپی کن</button></div><pre>نقش: تو یک ... هستی
+هدف: می‌خواهم ...
+زمینه: مخاطب من ... است و محدودیتم ...
+قالب خروجی: پاسخ را در قالب ... بده
+مثال: چیزی شبیه ...</pre></div>
+<p>پاسخ دو نسخه را کنار هم بگذار. معمولاً همین پنج خط ساده، کیفیت جواب را به‌طرز محسوسی عوض می‌کند؛ و در فصل‌های اول راهنما می‌فهمی چرا.</p>
+</div>
+
+</section>
+<section class="reveal">
+<div class="sec-head"><div class="ic">🛠️</div><div><h2>اشتباه‌های رایج هنگام یادگیری</h2><p>این دام‌ها را از اول بشناس</p></div></div>
+<div class="err"><div class="card"><h3>⚠️ حفظ‌کردن ترفند به‌جای فهمیدن</h3><p>ترفندها با هر مدل تازه عوض می‌شوند، ولی منطق کار مدل ثابت‌تر است.</p><p class="fix"><b>راه‌حل:</b> اول پایه‌ها را بفهم؛ ترفندها بعداً خودشان معنا پیدا می‌کنند.</p></div><div class="card"><h3>⚠️ باورکردن هر پاسخ مدل</h3><p>مدل ممکن است با لحن مطمئن، اطلاعات نادرست بسازد.</p><p class="fix"><b>راه‌حل:</b> برای واقعیت‌های مهم منبع بخواه و خودت راستی‌آزمایی کن.</p></div><div class="card"><h3>⚠️ خواندن همه‌چیز در یک نشست</h3><p>حجم زیاد، یادگیری را سطحی می‌کند و زود خسته می‌شوی.</p><p class="fix"><b>راه‌حل:</b> روزی یک فصل، همراه با تمرین و خلاصه‌نویسی با زبان خودت.</p></div></div>
+</section>
+<section class="reveal">
+<div class="sec-head"><div class="ic">⚠️</div><div><h2>هشدارهای مهم</h2><p>دنیای مدل‌ها سریع عوض می‌شود</p></div></div>
+
+<div class="warn amber"><div class="ic">🔄</div><p><b>اطلاعات مدل‌ها و قیمت‌ها تغییر می‌کند.</b> نام مدل‌ها، توانایی‌ها و هزینه‌ها مدام به‌روز می‌شود؛ برای تصمیم مهم، همیشه آخرین وضعیت را از منبع رسمی همان سرویس چک کن.</p></div>
+<div class="warn teal"><div class="ic">🧪</div><p><b>هر ادعایی را تست کن.</b> بهترین راه فهمیدن مدل‌ها، آزمایش‌کردن با سؤال‌های خودت است، نه فقط خواندن درباره‌شان.</p></div>
+
+</section>
+<section class="reveal">
+<div class="sec-head"><div class="ic">❓</div><div><h2>پرسش‌های پرتکرار</h2><p>قبل از شروع مسیر، این‌ها را بدان</p></div></div>
+<details><summary>برای خواندنش برنامه‌نویسی بلد باشم؟</summary><p>برای فصل‌های پایه و فهم مفاهیم نه. در بخش‌های عملی و پروژه، آشنایی مقدماتی با کد کمک می‌کند ولی شرط شروع نیست.</p></details><details><summary>چقدر طول می‌کشد تمامش کنم؟</summary><p>بستگی به ریتم خودت دارد. با روزی یک فصل و تمرین، مسیر پیشنهادی ما حدود دو هفته طول می‌کشد.</p></details><details><summary>بعد از این راهنما قدم بعدی چیست؟</summary><p>یک پروژهٔ کوچک واقعی بساز؛ مثلاً دستیار پاسخ‌گو روی اسناد خودت با RAG، یا اجرای مدل محلی با آموزش Ollama همین‌جا در تک‌پالس.</p></details>
+</section>
+<section class="reveal">
+<div class="sec-head"><div class="ic">🔗</div><div><h2>منبع اصلی</h2><p>متن کامل کتاب را از منبع اصلی بخوان</p></div></div>
+<div class="source"><p><b>راهنمای فارسی مدل‌های زبانی در GitHub</b></p>
+<a class="url" href="https://github.com/3lf/llm-for-humans" target="_blank" rel="noopener">https://github.com/3lf/llm-for-humans</a></div>
+</section>
+<div class="cta reveal">
+<h2>این آموزش به دردت خورد؟ ⚡</h2>
+<p>در تک‌پالس هر بار یک ابزار کاربردی را با هم راه می‌اندازیم؛ و در کانال خواهرمان «دنیای فناوری با هولو» هر روز خبر و آموزش کوتاه فناوری می‌خوانی.</p>
+<div class="btns">
+<a class="btn main" href="https://t.me/TakPulseIR" target="_blank" rel="noopener">✈️ عضویت در تک‌پالس</a>
+<a class="btn ghost" href="https://t.me/holotech_fa" target="_blank" rel="noopener">📡 دنیای فناوری با هولو</a>
+</div>
+</div>
+<footer>ساخته‌شده با ❤️ در تک‌پالس — <a href="https://t.me/TakPulseIR" target="_blank" rel="noopener">@TakPulseIR</a> | <a href="https://t.me/holotech_fa" target="_blank" rel="noopener">@holotech_fa</a></footer>
+</div>
+<script>
+document.querySelectorAll('.copybtn').forEach(function(b){
+ b.addEventListener('click',function(){
+  var pre=b.closest('.codebox').querySelector('pre');
+  var t=pre.innerText;
+  function done(){var o=b.textContent;b.textContent='کپی شد ✓';setTimeout(function(){b.textContent=o},1800)}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(function(){fallback()})}else{fallback()}
+  function fallback(){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(ta);done()}
+ });
+});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+</script>
+</body>
+</html>

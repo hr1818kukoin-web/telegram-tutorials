@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>هوش مصنوعی روی رایانهٔ خودت با Ollama | تک‌پالس</title>
+<meta name="description" content="هوش مصنوعی روی رایانهٔ خودت با Ollama — آموزش قدم‌به‌قدم کانال تک‌پالس">
+<style>:root{--accent:#2dd4bf;--accent2:#38bdf8}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+--bg:#060d1a;--bg2:#0a1628;--card:rgba(255,255,255,.045);--card2:rgba(255,255,255,.07);
+--line:rgba(148,197,255,.16);--text:#eaf2fb;--muted:#a7bcd4;--blue:#38bdf8;--teal:#2dd4bf;
+--accent:#2dd4bf;--accent2:#38bdf8;--radius:20px;
+--shadow:0 24px 60px rgba(0,0,0,.45);
+}
+html{scroll-behavior:smooth}
+body{font-family:Tahoma,"Segoe UI",system-ui,-apple-system,sans-serif;background:
+radial-gradient(900px 500px at 85% -5%,rgba(56,189,248,.16),transparent 60%),
+radial-gradient(800px 480px at 8% 12%,rgba(45,212,191,.12),transparent 60%),
+linear-gradient(180deg,var(--bg),var(--bg2) 45%,var(--bg));color:var(--text);line-height:2;min-height:100vh}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px 70px}
+.topbar{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(6,13,26,.78);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1080px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:1.05rem;color:var(--text)}
+.brand .dot{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:1.15rem;background:linear-gradient(135deg,var(--teal),var(--blue));box-shadow:0 8px 24px rgba(45,212,191,.35)}
+.nav{display:flex;gap:8px;flex-wrap:wrap}
+.nav a{color:var(--muted);font-size:.88rem;padding:6px 13px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.03)}
+.nav a:hover{color:var(--text);border-color:var(--accent);text-decoration:none}
+.hero{position:relative;border-radius:28px;overflow:hidden;margin:28px 0 34px;box-shadow:var(--shadow);border:1px solid var(--line);min-height:440px;display:flex;align-items:flex-end}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,10,20,.18) 0%,rgba(4,10,20,.45) 42%,rgba(4,10,20,.93) 88%)}
+.hero-in{position:relative;padding:44px 42px 36px;max-width:760px}
+.badge{display:inline-flex;align-items:center;gap:7px;background:rgba(6,20,36,.72);border:1px solid var(--accent);color:#d9fff7;padding:4px 14px;border-radius:999px;font-size:.82rem;font-weight:700;backdrop-filter:blur(6px)}
+.hero h1{font-size:clamp(1.9rem,5vw,3.1rem);line-height:1.45;margin:16px 0 10px;font-weight:900;text-shadow:0 4px 30px rgba(0,0,0,.6)}
+.hero h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{color:#d7e6f5;font-size:1.06rem;max-width:640px}
+.chips{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}
+.chip{background:rgba(8,22,40,.75);border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:.85rem;color:#cfe2f4;backdrop-filter:blur(6px)}
+.chip b{color:var(--accent)}
+section{margin:44px 0}
+.sec-head{display:flex;align-items:center;gap:13px;margin-bottom:18px}
+.sec-head .ic{width:44px;height:44px;flex:0 0 44px;border-radius:14px;display:grid;place-items:center;font-size:1.25rem;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 32%,transparent),rgba(56,189,248,.16));border:1px solid var(--line)}
+.sec-head h2{font-size:1.45rem;font-weight:900}
+.sec-head p{color:var(--muted);font-size:.93rem;line-height:1.8}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;transition:transform .25s,border-color .25s,background .25s}
+.card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--accent) 55%,transparent);background:var(--card2)}
+.card .ic{font-size:1.7rem;margin-bottom:8px}
+.card h3{font-size:1.05rem;margin-bottom:6px}
+.card p{color:var(--muted);font-size:.94rem}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px 28px}
+.panel p{color:#d3e2f1}
+.panel p+p{margin-top:10px}
+.checks{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.checks li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px 18px;color:#d3e2f1;font-size:.96rem;display:flex;gap:10px}
+.checks li::before{content:"✓";color:var(--accent);font-weight:900;flex:0 0 auto}
+.steps{display:flex;flex-direction:column;gap:18px;counter-reset:step}
+.step{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px 28px 24px 28px;padding-right:92px}
+.step::before{counter-increment:step;content:counter(step);position:absolute;right:24px;top:24px;width:46px;height:46px;border-radius:15px;display:grid;place-items:center;font-size:1.25rem;font-weight:900;color:#04202b;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 10px 26px color-mix(in srgb,var(--accent) 40%,transparent)}
+.step h3{font-size:1.12rem;margin-bottom:6px}
+.step p{color:var(--muted);font-size:.97rem}
+.step p+p{margin-top:8px}
+.codebox{position:relative;direction:ltr;text-align:left;background:#04101f;border:1px solid rgba(94,200,255,.25);border-radius:14px;margin:14px 0 4px;overflow:hidden}
+.codebox .bar{display:flex;justify-content:space-between;align-items:center;padding:7px 14px;background:rgba(56,189,248,.08);border-bottom:1px solid rgba(94,200,255,.16);font-size:.78rem;color:#8fc7e8;font-family:Consolas,monospace}
+.copybtn{background:rgba(45,212,191,.14);color:#7ef0dc;border:1px solid rgba(45,212,191,.45);border-radius:8px;padding:3px 13px;cursor:pointer;font-family:Tahoma,sans-serif;font-size:.8rem;transition:background .2s}
+.copybtn:hover{background:rgba(45,212,191,.3)}
+.codebox pre{padding:15px 18px;overflow-x:auto;font-family:Consolas,"Courier New",monospace;font-size:.93rem;line-height:1.75;color:#b8f1e4;white-space:pre}
+.warn{display:flex;gap:14px;border-radius:var(--radius);padding:20px 24px;margin:14px 0;border:1px solid}
+.warn .ic{font-size:1.45rem;flex:0 0 auto}
+.warn p{font-size:.96rem}
+.warn.amber{background:rgba(251,191,36,.07);border-color:rgba(251,191,36,.4);color:#fde9bd}
+.warn.rose{background:rgba(251,113,133,.07);border-color:rgba(251,113,133,.4);color:#ffd7de}
+.warn.teal{background:rgba(45,212,191,.07);border-color:rgba(45,212,191,.4);color:#c9f7ee}
+.err{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.err .card h3{color:#fda4af;font-size:1rem}
+.err .fix{margin-top:9px;padding-top:9px;border-top:1px dashed var(--line)}
+.err .fix b{color:var(--accent)}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 22px;margin:11px 0}
+details summary{cursor:pointer;font-weight:800;list-style:none;display:flex;justify-content:space-between;gap:12px}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"＋";color:var(--accent);font-weight:900}
+details[open] summary::after{content:"－"}
+details p{color:var(--muted);margin-top:9px;font-size:.96rem}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+th,td{padding:13px 16px;text-align:right;border-bottom:1px solid var(--line);font-size:.95rem}
+th{background:rgba(56,189,248,.1);color:#cfe9fb}
+td{color:#d3e2f1}
+tr:last-child td{border-bottom:none}
+.source{background:linear-gradient(135deg,rgba(45,212,191,.1),rgba(56,189,248,.08));border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);border-radius:var(--radius);padding:24px 28px}
+.source .url{direction:ltr;display:inline-block;font-family:Consolas,monospace;font-size:.92rem;word-break:break-all;background:rgba(4,16,31,.55);padding:6px 14px;border-radius:10px;margin-top:8px}
+.cta{position:relative;border-radius:28px;overflow:hidden;margin:50px 0 10px;padding:44px 36px;text-align:center;background:linear-gradient(135deg,#07304a,#0a4a52 55%,#0b3a63);border:1px solid rgba(94,220,255,.35);box-shadow:var(--shadow)}
+.cta h2{font-size:1.65rem;font-weight:900;margin-bottom:8px}
+.cta p{color:#c9e6f5;max-width:560px;margin:0 auto}
+.cta .btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 28px;border-radius:999px;font-weight:800;font-size:1rem;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-3px);text-decoration:none}
+.btn.main{background:linear-gradient(135deg,var(--teal),var(--blue));color:#03222e;box-shadow:0 14px 34px rgba(45,212,191,.4)}
+.btn.ghost{background:rgba(255,255,255,.08);color:#eaf6ff;border:1px solid rgba(160,220,255,.5)}
+footer{text-align:center;color:var(--muted);font-size:.88rem;padding:26px 0 6px;border-top:1px solid var(--line);margin-top:44px}
+.tut-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.tut{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;transition:transform .3s,border-color .3s,box-shadow .3s;display:flex;flex-direction:column}
+.tut:hover{transform:translateY(-6px);border-color:rgba(94,220,255,.55);box-shadow:var(--shadow)}
+.tut .ph{position:relative;height:205px;overflow:hidden}
+.tut .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.tut:hover .ph img{transform:scale(1.07)}
+.tut .ph .tag{position:absolute;top:14px;right:14px;background:rgba(5,18,34,.8);border:1px solid rgba(140,220,255,.5);color:#d9f4ff;padding:3px 13px;border-radius:999px;font-size:.8rem;font-weight:700;backdrop-filter:blur(5px)}
+.tut .bd{padding:24px 24px 26px;display:flex;flex-direction:column;flex:1}
+.tut h3{font-size:1.22rem;font-weight:900;margin-bottom:7px}
+.tut p{color:var(--muted);font-size:.95rem;flex:1}
+.tut .meta{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.tut .go{display:inline-flex;align-items:center;gap:8px;font-weight:800;color:var(--accent)}
+.tut .go:hover{text-decoration:none;gap:13px}
+.tut .go{transition:gap .25s}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.reveal.on{opacity:1;transform:none}
+@media(max-width:640px){
+.hero{min-height:380px}.hero-in{padding:30px 22px 26px}
+.step{padding:22px;padding-top:84px}.step::before{right:22px;top:20px}
+.panel,.source{padding:20px}.cta{padding:34px 20px}
+.nav{display:none}
+}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+<a class="brand" href="index.html"><span class="dot">⚡</span> تک‌پالس <span style="color:var(--muted);font-weight:400;font-size:.85rem">نبض فناوری به فارسی</span></a>
+<nav class="nav">
+<a href="index.html">همهٔ آموزش‌ها</a>
+<a href="ollama.html">Ollama</a>
+<a href="whisper.html">Whisper</a>
+<a href="llm-for-humans.html">راهنمای مدل‌های زبانی</a>
+<a href="https://t.me/TakPulseIR" target="_blank" rel="noopener">کانال تلگرام</a>
+</nav>
+</div></header>
+<div class="wrap">
+
+<div class="hero reveal">
+<img class="bg" src="assets/ollama.webp" alt="میز کار خانگی با رایانهٔ قدرتمند و گفت‌وگوی هوش مصنوعی روی نمایشگر">
+<div class="shade"></div>
+<div class="hero-in">
+<span class="badge">🧠 آموزش تک‌پالس · هوش مصنوعی محلی</span>
+<h1>هوش مصنوعی روی <span class="grad">رایانهٔ خودت</span>، بدون اشتراک ماهانه</h1>
+<p class="lead">تصور کن ساعت ۱۱ شب است، یک متن خصوصی داری که نمی‌خواهی جایی آپلودش کنی و اینترنت هم قطع‌وقطع می‌شود. با Ollama یک مدل هوش مصنوعی روی سیستم خودت اجرا می‌شود؛ گفت‌وگویت روی همان رایانه می‌ماند و برای هر سؤال لازم نیست اشتراک ماهانه بدهی.</p>
+<div class="chips"><span class="chip">⏱️ زمان راه‌اندازی: <b>حدود ۱۵ دقیقه</b></span><span class="chip">🎚️ سطح: <b>مبتدی تا متوسط</b></span><span class="chip">💰 هزینه: <b>رایگان</b></span><span class="chip">🖥️ ویندوز، مک و لینوکس</span></div>
+</div></div>
+<section class="reveal">
+<div class="sec-head"><div class="ic">✨</div><div><h2>چرا Ollama؟</h2><p>سه دلیلی که این ابزار را محبوب کرده است</p></div></div>
+<div class="grid"><div class="card"><div class="ic">🔒</div><h3>حریم خصوصی واقعی</h3><p>مدل روی سیستم خودت اجرا می‌شود و متن‌هایی که می‌نویسی برای پاسخ‌گرفتن به سرور شرکت دیگری فرستاده نمی‌شود.</p></div><div class="card"><div class="ic">💸</div><h3>بدون اشتراک ماهانه</h3><p>خود Ollama و بسیاری از مدل‌هایش رایگان‌اند؛ هزینه‌ات فقط برق و سخت‌افزار خودت است.</p></div><div class="card"><div class="ic">📴</div><h3>کار بدون اینترنت</h3><p>بعد از دانلود مدل، حتی آفلاین هم می‌توانی سؤال بپرسی، متن خلاصه کنی و ایده بگیری.</p></div><div class="card"><div class="ic">🧩</div><h3>مدل‌های متنوع</h3><p>از مدل‌های سبک چندمیلیاردی برای لپ‌تاپ معمولی تا مدل‌های بزرگ‌تر برای سیستم‌های قوی؛ انتخاب با توست.</p></div></div>
+</section>
+<section class="reveal">
+<div class="sec-head"><div class="ic">🎯</div><div><h2>برای چه کسی مناسب است؟</h2><p>اگر یکی از این‌ها شبیه توست، این آموزش مال توست</p></div></div>
+<ul class="checks"><li>نمی‌خواهی متن‌های شخصی یا کاری‌ات را در سرویس‌های آنلاین وارد کنی</li><li>اشتراک ماهانهٔ هوش مصنوعی برایت گران یا دردسرساز است</li><li>دوست داری هوش مصنوعی را از نزدیک لمس کنی و بفهمی چطور کار می‌کند</li><li>اینترنتت همیشه پایدار نیست و ابزار آفلاین لازم داری</li></ul>
+</section>
+<section class="reveal">
+<div class="sec-head"><div class="ic">🧰</div><div><h2>پیش‌نیازها</h2><p>قبل از شروع این‌ها را آماده کن</p></div></div>
+<ul class="checks"><li>یک رایانه با دست‌کم ۸ گیگابایت رم برای مدل‌های کوچک (۱۶ گیگابایت راحت‌تر است)</li><li>چند گیگابایت فضای خالی؛ هر مدل جداگانه دانلود می‌شود و حجمش از حدود ۱ تا ده‌ها گیگابایت است</li><li>اینترنت برای دانلود اولیهٔ برنامه و مدل</li><li>کارت گرافیک اجباری نیست، ولی سرعت پاسخ را خیلی بیشتر می‌کند</li></ul>
+</section>
+<section class="reveal">
+<div class="sec-head"><div class="ic">🚀</div><div><h2>مراحل راه‌اندازی، قدم‌به‌قدم</h2><p>از نصب تا اولین گفت‌وگو، کمتر از یک ربع</p></div></div>
+<div class="steps"><div class="step"><h3>دانلود از سایت رسمی</h3><p>به سایت رسمی Ollama برو و نسخهٔ سیستم‌عامل خودت (ویندوز، مک یا لینوکس) را دانلود و مثل یک برنامهٔ معمولی نصب کن. فقط از همین سایت رسمی دانلود کن، نه از سایت‌های متفرقه.</p><div class="codebox"><div class="bar"><span>نشانی سایت رسمی</span><button class="copybtn" type="button">کپی کن</button></div><pre>https://ollama.com</pre></div></div><div class="step"><h3>اجرای اولین مدل</h3><p>ترمینال یا PowerShell را باز کن و این دستور را بزن. بار اول، مدل دانلود می‌شود و کمی طول می‌کشد؛ دفعات بعد مستقیم اجرا می‌شود.</p><div class="codebox"><div class="bar"><span>ترمینال</span><button class="copybtn" type="button">کپی کن</button></div><pre>ollama run llama3.2</pre></div><p>وقتی علامت <b>&gt;&gt;&gt;</b> آمد، یعنی مدل آماده است. سؤالت را بنویس و Enter بزن.</p></div><div class="step"><h3>گفت‌وگو و خروج</h3><p>هر سؤال را در یک خط بنویس. برای تمام‌کردن گفت‌وگو و برگشتن به ترمینال، این دستور را بزن:</p><div class="codebox"><div class="bar"><span>ترمینال</span><button class="copybtn" type="button">کپی کن</button></div><pre>/bye</pre></div></div><div class="step"><h3>دیدن مدل‌های نصب‌شده</h3><p>برای اینکه ببینی چه مدل‌هایی روی سیستمت داری و هرکدام چقدر جا گرفته‌اند:</p><div class="codebox"><div class="bar"><span>ترمینال</span><button class="copybtn" type="button">کپی کن</button></div><pre>ollama list</pre></div></div></div>
+</section>
+<section class="reveal">
+<div class="sec-head"><div class="ic">⚖️</div><div><h2>کدام مدل برای سیستم تو؟</h2><p>قاعدهٔ ساده: مدل بزرگ‌تر، پاسخ بهتر ولی سخت‌افزار قوی‌تر</p></div></div>
+
+<table>
+<tr><th>سخت‌افزار تو</th><th>پیشنهاد شروع</th><th>حس‌وحال تجربه</th></tr>
+<tr><td>لپ‌تاپ معمولی، ۸ گیگ رم</td><td>مدل‌های ۱ تا ۳ میلیاردی</td><td>سریع و سبک؛ برای سؤال‌های ساده و تمرین</td></tr>
+<tr><td>سیستم متوسط، ۱۶ گیگ رم</td><td>مدل‌های حدود ۷ تا ۸ میلیاردی</td><td>تعادل خوب کیفیت و سرعت؛ نقطهٔ شیرین بیشتر کاربرها</td></tr>
+<tr><td>سیستم قوی با کارت گرافیک خوب</td><td>مدل‌های بزرگ‌تر</td><td>کیفیت نزدیک‌تر به سرویس‌های ابری، ولی دانلود و مصرف بیشتر</td></tr>
+</table>
+<div class="warn teal"><div class="ic">💡</div><p>از کوچک شروع کن. اگر مدل سبک روی سیستمت روان اجرا شد و کیفیتش راضی‌ات نکرد، آن‌وقت سراغ مدل بزرگ‌تر برو؛ برعکسش فقط ناامیدی می‌آورد.</p></div>
+
+</section>
+<section class="reveal">
+<div class="sec-head"><div class="ic">🛠️</div><div><h2>خطاهای رایج و راه‌حلشان</h2><p>اگر جایی گیر کردی، احتمالاً یکی از این‌هاست</p></div></div>
+<div class="err"><div class="card"><h3>⚠️ دستور ollama شناخته نمی‌شود</h3><p>ترمینال را قبل از نصب باز کرده‌ای یا نصب کامل نشده است.</p><p class="fix"><b>راه‌حل:</b> ترمینال را ببند و دوباره باز کن؛ اگر باز هم نشد، برنامه را یک بار دیگر از سایت رسمی نصب کن.</p></div><div class="card"><h3>⚠️ دانلود مدل وسط راه قطع شد</h3><p>اینترنت ناپایدار یا کمبود فضای دیسک.</p><p class="fix"><b>راه‌حل:</b> همان دستور اجرا را دوباره بزن تا دانلود ادامه پیدا کند و قبلش فضای خالی دیسک را چک کن.</p></div><div class="card"><h3>⚠️ پاسخ‌ها خیلی کندند</h3><p>مدل برای سخت‌افزار تو بزرگ است یا کارت گرافیک درگیر نیست.</p><p class="fix"><b>راه‌حل:</b> مدل کوچک‌تری اجرا کن و برنامه‌های سنگین دیگر را ببند.</p></div><div class="card"><h3>⚠️ سیستم داغ و فن‌ها پرسرعت می‌شوند</h3><p>اجرای مدل محلی کار سنگینی است، مخصوصاً روی لپ‌تاپ.</p><p class="fix"><b>راه‌حل:</b> طبیعی است؛ برای گفت‌وگوهای طولانی به سیستم استراحت بده و مدل سبک‌تر را امتحان کن.</p></div></div>
+</section>
+<section class="reveal">
+<div class="sec-head"><div class="ic">⚠️</div><div><h2>هشدارهای مهم</h2><p>این چند نکته را جدی بگیر</p></div></div>
+
+<div class="warn amber"><div class="ic">🗣️</div><p><b>فارسی مدل‌های کوچک محدود است.</b> مدل‌های سبک در فارسی ممکن است جمله‌های ناقص یا اشتباه بسازند. برای متن فارسی مهم، خروجی را حتماً خودت بازبینی کن یا مدل بزرگ‌تر و قوی‌تری انتخاب کن.</p></div>
+<div class="warn amber"><div class="ic">💾</div><p><b>فضا و دانلود:</b> هر مدل فایل جداگانه‌ای است و ممکن است چند گیگابایت باشد. قبل از دانلود مدل‌های زیاد، فضای دیسک و حجم اینترنتت را در نظر بگیر.</p></div>
+<div class="warn rose"><div class="ic">🔐</div><p><b>پورت محلی را روی اینترنت باز نکن.</b> Ollama روی سیستم خودت سرویس می‌دهد؛ بدون دانش امنیت شبکه، آن را در دسترس اینترنت عمومی قرار نده.</p></div>
+<div class="warn teal"><div class="ic">📜</div><p><b>مجوز هر مدل جداست.</b> رایگان‌بودن Ollama به معنی یکسان‌بودن شرایط همهٔ مدل‌ها نیست؛ اگر استفادهٔ تجاری داری، مجوز همان مدل را بخوان.</p></div>
+
+</section>
+<section class="reveal">
+<div class="sec-head"><div class="ic">❓</div><div><h2>پرسش‌های پرتکرار</h2><p>سؤال‌هایی که معمولاً اول راه پیش می‌آید</p></div></div>
+<details><summary>آیا برای استفاده از Ollama حتماً کارت گرافیک لازم است؟</summary><p>نه. مدل‌های کوچک روی پردازنده هم اجرا می‌شوند، فقط کندتر. کارت گرافیک سرعت را چند برابر می‌کند ولی شرط شروع نیست.</p></details><details><summary>گفت‌وگوهایم کجا ذخیره می‌شود؟</summary><p>پردازش روی رایانهٔ خودت انجام می‌شود و برای پاسخ‌گرفتن چیزی به سرور بیرونی فرستاده نمی‌شود. همین، بزرگ‌ترین مزیت اجرای محلی است.</p></details><details><summary>مدل‌ها را از کجا انتخاب کنم؟</summary><p>در سایت رسمی Ollama فهرست مدل‌ها با حجم و توضیح هرکدام هست. با یک مدل سبک و محبوب شروع کن و بعد سراغ بقیه برو.</p></details><details><summary>می‌توانم چند مدل هم‌زمان داشته باشم؟</summary><p>بله، هر مدل فایل خودش را دارد و با دستور اجرا انتخاب می‌کنی کدام بالا بیاید. فقط مراقب فضای دیسک باش.</p></details>
+</section>
+<section class="reveal">
+<div class="sec-head"><div class="ic">🔗</div><div><h2>منبع اصلی</h2><p>دانلود برنامه و فهرست مدل‌ها را فقط از منبع رسمی بگیر</p></div></div>
+<div class="source"><p><b>سایت رسمی Ollama</b></p>
+<a class="url" href="https://ollama.com" target="_blank" rel="noopener">https://ollama.com</a></div>
+</section>
+<div class="cta reveal">
+<h2>این آموزش به دردت خورد؟ ⚡</h2>
+<p>در تک‌پالس هر بار یک ابزار کاربردی را با هم راه می‌اندازیم؛ و در کانال خواهرمان «دنیای فناوری با هولو» هر روز خبر و آموزش کوتاه فناوری می‌خوانی.</p>
+<div class="btns">
+<a class="btn main" href="https://t.me/TakPulseIR" target="_blank" rel="noopener">✈️ عضویت در تک‌پالس</a>
+<a class="btn ghost" href="https://t.me/holotech_fa" target="_blank" rel="noopener">📡 دنیای فناوری با هولو</a>
+</div>
+</div>
+<footer>ساخته‌شده با ❤️ در تک‌پالس — <a href="https://t.me/TakPulseIR" target="_blank" rel="noopener">@TakPulseIR</a> | <a href="https://t.me/holotech_fa" target="_blank" rel="noopener">@holotech_fa</a></footer>
+</div>
+<script>
+document.querySelectorAll('.copybtn').forEach(function(b){
+ b.addEventListener('click',function(){
+  var pre=b.closest('.codebox').querySelector('pre');
+  var t=pre.innerText;
+  function done(){var o=b.textContent;b.textContent='کپی شد ✓';setTimeout(function(){b.textContent=o},1800)}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(function(){fallback()})}else{fallback()}
+  function fallback(){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(ta);done()}
+ });
+});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+</script>
+</body>
+</html>
