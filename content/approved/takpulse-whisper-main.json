@@ -1,0 +1,10 @@
+{
+  "id": "takpulse-whisper-main",
+  "channel": "@TakPulseIR",
+  "publish_at": "2027-01-01T20:00:00+03:30",
+  "photo": "assets/whisper-post.webp",
+  "source_url": "https://github.com/openai/whisper",
+  "approved_by": "hossein",
+  "auto_publish": true,
+  "text": "🎙 یه ویس ده‌دقیقه‌ای داری و حوصله نداری گوش بدی؟ یا جلسه ضبط کردی و صورت‌جلسه می‌خوای؟\n\nWhisper، مدل متن‌باز OpenAI، صدا رو به متن تبدیل می‌کنه؛ حتی فارسی! برای پیاده‌سازی جلسه و کلاس، مصاحبه و آماده‌کردن زیرنویس می‌تونی روش حساب کنی.\n\nنصبش یه کم فنی‌تر از یه برنامهٔ آماده‌ست و دقت فارسیش رو باید روی صدای واقعی خودت تست کنی؛ ولی وقتی راه بیفته، حسابی کارت رو راه می‌ندازه.\n\nنیم ساعت دیگه مراحل اجراش رو می‌فرستیم. 👇\nآموزش کامل: https://hr1818kukoin-web.github.io/telegram-tutorials/whisper.html\nمنبع: https://github.com/openai/whisper\n#هوش_مصنوعی #صدا #زیرنویس\n@TakPulseIR | @holotech_fa"
+}

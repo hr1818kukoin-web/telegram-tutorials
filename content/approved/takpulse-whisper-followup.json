@@ -1,0 +1,10 @@
+{
+  "id": "takpulse-whisper-followup",
+  "channel": "@TakPulseIR",
+  "publish_at": "2027-01-01T20:30:00+03:30",
+  "photo": null,
+  "source_url": "https://github.com/openai/whisper",
+  "approved_by": "hossein",
+  "auto_publish": true,
+  "text": "🛠 چطور با Whisper ویس رو متن کنیم؟\n\n۱. Python و ffmpeg رو جدا نصب کن.\n۲. در ترمینال بنویس: pip install openai-whisper\n۳. فایل صوتی رو آماده کن؛ mp3 یا wav هر دو می‌شن.\n۴. اجرا کن: whisper voice.mp3 --language fa --model small --output_format all\n۵. متن و زیرنویس کنار فایل صوتی ساخته می‌شه.\n\n⚠️ بدون کارت گرافیک ممکنه کند باشه. اسم‌ها و عددهای متن نهایی رو حتماً بررسی کن و اول با یه ویس کوتاه تست بگیر. 💬\nآموزش کامل با عکس: https://hr1818kukoin-web.github.io/telegram-tutorials/whisper.html\nمنبع: https://github.com/openai/whisper\n#آموزش #هوش_مصنوعی\n@TakPulseIR | @holotech_fa"
+}
